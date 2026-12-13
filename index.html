@@ -22,13 +22,12 @@ small{display:block;margin-top:22px;color:#7A8296;font-size:14px}
   <p>正在打開 Facebook…</p>
   <a class="btn" id="app" href="#">用 Facebook App 打開</a>
   <a class="web" id="web" href="https://www.facebook.com/leo19860610/">沒有裝 App？改用網頁開</a>
-  <small>打不開的話，直接在 FB 搜尋「小周還沒下班」</small>
+  <small>打不開的話，直接在 FB 搜尋「Nagayoshi Chou」</small>
 </main>
 <script>
 {
   const web = 'https://www.facebook.com/leo19860610/';
-  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const app = ios ? 'fb://profile/1818943232' : 'fb://profile/1818943232';
+  const app = 'fb://profile/1818943232';
   const ua = navigator.userAgent;
   const mobile = /iPhone|iPad|iPod|Android/i.test(ua);
   document.getElementById('app').href = mobile ? app : web;
