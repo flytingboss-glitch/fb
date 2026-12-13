@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小周還沒下班｜Facebook</title>
+<meta property="og:title" content="小周還沒下班｜Facebook">
+<meta property="og:description" content="分享 AI、實用工具與免費 AI 小工具">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6EEDC;color:#14213D;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+main{padding:32px 24px;max-width:420px}
+h1{font-size:26px;margin:0 0 8px}
+p{font-size:16px;line-height:1.6;margin:8px 0;color:#3A4560}
+a.btn{display:block;margin:22px 0 12px;padding:16px;border-radius:999px;background:#1877F2;color:#fff;font-size:19px;font-weight:800;text-decoration:none}
+a.web{color:#2350B8;font-size:15px}
+small{display:block;margin-top:22px;color:#7A8296;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>小周還沒下班</h1>
+  <p>正在打開 Facebook…</p>
+  <a class="btn" id="app" href="#">用 Facebook App 打開</a>
+  <a class="web" id="web" href="https://www.facebook.com/leo19860610/">沒有裝 App？改用網頁開</a>
+  <small>打不開的話，直接在 FB 搜尋「小周還沒下班」</small>
+</main>
+<script>
+{
+  const web = 'https://www.facebook.com/leo19860610/';
+  const app = 'fb://facewebmodal/f?href=' + web;
+  const ua = navigator.userAgent;
+  const mobile = /iPhone|iPad|iPod|Android/i.test(ua);
+  document.getElementById('app').href = mobile ? app : web;
+  if (!mobile) {
+    location.replace(web);
+  } else {
+    // 手機先自動試著開 App；iPhone 會問「要打開 Facebook 嗎？」，不自動改開網頁，免得把詢問視窗蓋掉
+    location.href = app;
+  }
+}
+</script>
+</body>
+</html>
