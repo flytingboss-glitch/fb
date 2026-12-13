@@ -27,7 +27,8 @@ small{display:block;margin-top:22px;color:#7A8296;font-size:14px}
 <script>
 {
   const web = 'https://www.facebook.com/leo19860610/';
-  const app = 'fb://facewebmodal/f?href=' + web;
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const app = ios ? 'fb://profile/1818943232' : 'fb://profile/1818943232';
   const ua = navigator.userAgent;
   const mobile = /iPhone|iPad|iPod|Android/i.test(ua);
   document.getElementById('app').href = mobile ? app : web;
